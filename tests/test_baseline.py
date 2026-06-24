@@ -1,15 +1,15 @@
-"""Step 1 — Baseline semantic HTML form with no styling.
+"""Structural contract for the signup form.
 
-The baseline form is just HTML. No CSS, no JavaScript. Later steps add
-the :has() selector logic on top of this scaffold, so the tests here
-lock the structural contract every later step depends on:
+This test module locks the semantic HTML shape that every later step
+of the tutorial depends on:
 
 - Real <form>, <fieldset>, <legend>, <label>, <input>, <button>.
 - Every input has a matching <label for="..."> pointing at its id.
-- Every text-ish input is required so :invalid will actually fire later.
-- Zero inline <style> blocks and zero linked stylesheets — a later step
-  introduces styling, and the article needs the "before" snapshot to
-  contain nothing.
+- Every text-ish input is required so :invalid will actually fire.
+
+The "no styling" assertions from the very first commit have been
+relaxed now that step 2 introduces :has() based styling — but the
+structural shape below stays frozen.
 """
 
 from __future__ import annotations
@@ -101,13 +101,10 @@ def test_submit_button_exists(parsed: FormStructure) -> None:
     assert len(submit_buttons) == 1, "expected exactly one submit button"
 
 
-def test_no_inline_styles(parsed: FormStructure) -> None:
-    assert not parsed.has_style_tag, "baseline must not contain <style>"
-
-
-def test_no_linked_stylesheets(parsed: FormStructure) -> None:
-    rels = [r.lower() for r in parsed.link_rels]
-    assert "stylesheet" not in rels, "baseline must not link a stylesheet"
+def test_no_inline_style_tag(parsed: FormStructure) -> None:
+    assert not parsed.has_style_tag, (
+        "styling must live in an external stylesheet, not an inline <style> tag"
+    )
 
 
 def test_no_style_attribute_on_any_tag(parsed: FormStructure) -> None:
