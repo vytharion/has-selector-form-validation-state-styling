@@ -114,11 +114,23 @@ button[type="submit"] {
   font: inherit;
   font-weight: 600;
   padding: var(--space-2) var(--space-4);
-  border: 1px solid var(--color-accent);
+  border: 1px solid var(--color-muted);
   border-radius: var(--radius);
-  background: var(--color-accent);
+  background: var(--color-muted);
   color: var(--color-surface);
-  cursor: pointer;
+  cursor: not-allowed;
+  opacity: 0.6;
+  transition:
+    background-color 0.15s ease,
+    border-color 0.15s ease,
+    opacity 0.15s ease;
+}
+
+.submit-hint {
+  display: block;
+  color: var(--color-muted);
+  font-size: 0.85em;
+  margin-block-start: var(--space-2);
 }
 
 .field:has(input:focus) {
@@ -200,6 +212,12 @@ button[type="submit"] {
 form:has(input:valid):not(:has(input:invalid)) button[type="submit"] {
   background: var(--color-valid);
   border-color: var(--color-valid);
+  cursor: pointer;
+  opacity: 1;
+}
+
+form:has(input:valid):not(:has(input:invalid)) .submit-hint {
+  display: none;
 }
 
 .field:has(:user-invalid) > .help-hint,
