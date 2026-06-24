@@ -6,6 +6,9 @@
   --color-border: #d1d5db;
   --color-accent: #2563eb;
   --color-required: #b45309;
+  --color-invalid: #b91c1c;
+  --color-invalid-soft: #f59e0b;
+  --color-invalid-bg: #fef2f2;
   --radius: 8px;
   --space-1: 0.25rem;
   --space-2: 0.5rem;
@@ -107,4 +110,33 @@ button[type="submit"] {
   background: var(--color-accent);
   color: var(--color-surface);
   cursor: pointer;
+}
+
+.error-hint {
+  display: none;
+  color: var(--color-invalid);
+  font-size: 0.85em;
+  font-weight: 500;
+  margin-block-start: var(--space-1);
+}
+
+.field:has(:invalid) > label::before {
+  content: "● ";
+  color: var(--color-invalid-soft);
+  font-size: 0.7em;
+  vertical-align: middle;
+}
+
+.field:has(:user-invalid) > label {
+  color: var(--color-invalid);
+}
+
+.field:has(:user-invalid) > input {
+  border-color: var(--color-invalid);
+  background: var(--color-invalid-bg);
+  outline-color: var(--color-invalid);
+}
+
+.field:has(:user-invalid) > .error-hint {
+  display: block;
 }

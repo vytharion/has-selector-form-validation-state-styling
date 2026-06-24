@@ -9,9 +9,10 @@ The tests below pin three contracts:
 
 1. index.html links the new stylesheet.
 2. styles.css exists and uses :has() in multiple distinct ways.
-3. styles.css does NOT yet reference :invalid / :valid — those land
-   in the next step, and step 2's article needs the "fundamentals
-   only" snapshot to stay clean.
+3. styles.css does NOT yet reference :valid — that lands in step 4,
+   and the step 2 fundamentals snapshot still excludes it. The
+   ":invalid" guard was relaxed in step 3 when invalid-state styling
+   was introduced.
 """
 
 from __future__ import annotations
@@ -105,12 +106,12 @@ def test_paragraph_reacts_to_input_type(css_text: str) -> None:
     )
 
 
-def test_no_validation_pseudo_classes_yet(css_text: str) -> None:
-    assert ":invalid" not in css_text, (
-        "step 2 is fundamentals-only — :invalid is introduced in step 3"
-    )
-    assert ":valid" not in css_text, (
-        "step 2 is fundamentals-only — :valid is introduced in step 4"
+def test_valid_pseudo_class_still_absent(css_text: str) -> None:
+    # ":valid" still hasn't landed — step 4 owns that selector. Use a
+    # word-boundary regex so ":invalid" (introduced in step 3) doesn't
+    # accidentally match the ":valid" substring scan.
+    assert not re.search(r"(?<![a-z-]):valid\b", css_text), (
+        "step 2/3 fundamentals — :valid is introduced in step 4"
     )
 
 

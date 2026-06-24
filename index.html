@@ -14,7 +14,7 @@
         <fieldset>
           <legend>Account details</legend>
 
-          <p>
+          <p class="field">
             <label for="email">Email address</label>
             <input
               id="email"
@@ -23,11 +23,15 @@
               autocomplete="email"
               required
               placeholder="you@example.com"
+              aria-describedby="email-help email-error"
             />
             <small id="email-help">We will never share your address.</small>
+            <small id="email-error" class="error-hint">
+              Enter a valid email address.
+            </small>
           </p>
 
-          <p>
+          <p class="field">
             <label for="password">Password</label>
             <input
               id="password"
@@ -37,11 +41,15 @@
               minlength="8"
               required
               placeholder="At least 8 characters"
+              aria-describedby="password-help password-error"
             />
             <small id="password-help">Use 8 or more characters.</small>
+            <small id="password-error" class="error-hint">
+              Password must be at least 8 characters.
+            </small>
           </p>
 
-          <p>
+          <p class="field">
             <label for="confirm">Confirm password</label>
             <input
               id="confirm"
@@ -51,7 +59,11 @@
               minlength="8"
               required
               placeholder="Repeat your password"
+              aria-describedby="confirm-error"
             />
+            <small id="confirm-error" class="error-hint">
+              Repeat the password you just typed.
+            </small>
           </p>
         </fieldset>
 
