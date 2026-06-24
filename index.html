@@ -25,7 +25,9 @@
               placeholder="you@example.com"
               aria-describedby="email-help email-error"
             />
-            <small id="email-help">We will never share your address.</small>
+            <small id="email-help" class="help-hint">
+              We will never share your address.
+            </small>
             <small id="email-error" class="error-hint">
               Enter a valid email address.
             </small>
@@ -46,7 +48,9 @@
               placeholder="At least 8 characters"
               aria-describedby="password-help password-error"
             />
-            <small id="password-help">Use 8 or more characters.</small>
+            <small id="password-help" class="help-hint">
+              Use 8 or more characters.
+            </small>
             <small id="password-error" class="error-hint">
               Password must be at least 8 characters.
             </small>
@@ -65,8 +69,11 @@
               minlength="8"
               required
               placeholder="Repeat your password"
-              aria-describedby="confirm-error"
+              aria-describedby="confirm-help confirm-error"
             />
+            <small id="confirm-help" class="help-hint">
+              Type the password again to confirm.
+            </small>
             <small id="confirm-error" class="error-hint">
               Repeat the password you just typed.
             </small>
