@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Sign up</title>
+  </head>
+  <body>
+    <main>
+      <h1>Create your account</h1>
+
+      <form id="signup" action="/signup" method="post" novalidate>
+        <fieldset>
+          <legend>Account details</legend>
+
+          <p>
+            <label for="email">Email address</label>
+            <input
+              id="email"
+              name="email"
+              type="email"
+              autocomplete="email"
+              required
+              placeholder="you@example.com"
+            />
+            <small id="email-help">We will never share your address.</small>
+          </p>
+
+          <p>
+            <label for="password">Password</label>
+            <input
+              id="password"
+              name="password"
+              type="password"
+              autocomplete="new-password"
+              minlength="8"
+              required
+              placeholder="At least 8 characters"
+            />
+            <small id="password-help">Use 8 or more characters.</small>
+          </p>
+
+          <p>
+            <label for="confirm">Confirm password</label>
+            <input
+              id="confirm"
+              name="confirm"
+              type="password"
+              autocomplete="new-password"
+              minlength="8"
+              required
+              placeholder="Repeat your password"
+            />
+          </p>
+        </fieldset>
+
+        <p>
+          <button type="submit">Create account</button>
+        </p>
+      </form>
+    </main>
+  </body>
+</html>

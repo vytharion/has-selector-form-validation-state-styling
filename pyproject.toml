@@ -1,0 +1,9 @@
+[project]
+name = "has-selector-form-validation-state-styling"
+version = "0.1.0"
+description = "Companion repo for the :has() form-validation styling tutorial."
+requires-python = ">=3.10"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
