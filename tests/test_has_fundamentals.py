@@ -9,10 +9,10 @@ The tests below pin three contracts:
 
 1. index.html links the new stylesheet.
 2. styles.css exists and uses :has() in multiple distinct ways.
-3. styles.css does NOT yet reference :valid — that lands in step 4,
-   and the step 2 fundamentals snapshot still excludes it. The
-   ":invalid" guard was relaxed in step 3 when invalid-state styling
-   was introduced.
+3. styles.css references :valid — that landed in step 4, and the
+   fundamentals snapshot now expects to see it. Both the ":invalid"
+   and ":valid" guards have been relaxed as the validation-state
+   chapters have come online.
 """
 
 from __future__ import annotations
@@ -106,12 +106,13 @@ def test_paragraph_reacts_to_input_type(css_text: str) -> None:
     )
 
 
-def test_valid_pseudo_class_still_absent(css_text: str) -> None:
-    # ":valid" still hasn't landed — step 4 owns that selector. Use a
-    # word-boundary regex so ":invalid" (introduced in step 3) doesn't
-    # accidentally match the ":valid" substring scan.
-    assert not re.search(r"(?<![a-z-]):valid\b", css_text), (
-        "step 2/3 fundamentals — :valid is introduced in step 4"
+def test_valid_pseudo_class_present(css_text: str) -> None:
+    # Step 4 landed :valid styling. Word boundary at the end keeps the
+    # scan from matching ":valid-foo"; the substring ":valid" itself
+    # cannot appear inside ":invalid" or ":user-valid".
+    assert re.search(r":valid\b", css_text), (
+        "step 4 introduces :valid styling — expected at least one bare "
+        "':valid' reference in the stylesheet"
     )
 
 

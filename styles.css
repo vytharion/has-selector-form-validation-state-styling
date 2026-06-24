@@ -9,6 +9,9 @@
   --color-invalid: #b91c1c;
   --color-invalid-soft: #f59e0b;
   --color-invalid-bg: #fef2f2;
+  --color-valid: #15803d;
+  --color-valid-soft: #22c55e;
+  --color-valid-bg: #f0fdf4;
   --radius: 8px;
   --space-1: 0.25rem;
   --space-2: 0.5rem;
@@ -120,6 +123,14 @@ button[type="submit"] {
   margin-block-start: var(--space-1);
 }
 
+.success-hint {
+  display: none;
+  color: var(--color-valid);
+  font-size: 0.85em;
+  font-weight: 500;
+  margin-block-start: var(--space-1);
+}
+
 .field:has(:invalid) > label::before {
   content: "● ";
   color: var(--color-invalid-soft);
@@ -139,4 +150,30 @@ button[type="submit"] {
 
 .field:has(:user-invalid) > .error-hint {
   display: block;
+}
+
+.field:has(:user-valid) > label::before {
+  content: "✓ ";
+  color: var(--color-valid-soft);
+  font-size: 0.85em;
+  vertical-align: middle;
+}
+
+.field:has(:user-valid) > label {
+  color: var(--color-valid);
+}
+
+.field:has(:user-valid) > input {
+  border-color: var(--color-valid);
+  background: var(--color-valid-bg);
+  outline-color: var(--color-valid);
+}
+
+.field:has(:user-valid) > .success-hint {
+  display: block;
+}
+
+form:has(input:valid):not(:has(input:invalid)) button[type="submit"] {
+  background: var(--color-valid);
+  border-color: var(--color-valid);
 }
