@@ -22,8 +22,9 @@
               type="email"
               autocomplete="email"
               required
+              aria-required="true"
               placeholder="you@example.com"
-              aria-describedby="email-help email-error"
+              aria-describedby="email-help email-error email-success"
             />
             <small id="email-help" class="help-hint">
               We will never share your address.
@@ -45,8 +46,9 @@
               autocomplete="new-password"
               minlength="8"
               required
+              aria-required="true"
               placeholder="At least 8 characters"
-              aria-describedby="password-help password-error"
+              aria-describedby="password-help password-error password-success"
             />
             <small id="password-help" class="help-hint">
               Use 8 or more characters.
@@ -68,8 +70,9 @@
               autocomplete="new-password"
               minlength="8"
               required
+              aria-required="true"
               placeholder="Repeat your password"
-              aria-describedby="confirm-help confirm-error"
+              aria-describedby="confirm-help confirm-error confirm-success"
             />
             <small id="confirm-help" class="help-hint">
               Type the password again to confirm.
@@ -84,7 +87,9 @@
         </fieldset>
 
         <p>
-          <button type="submit">Create account</button>
+          <button type="submit" aria-describedby="submit-hint">
+            Create account
+          </button>
           <small id="submit-hint" class="submit-hint">
             Fill every required field correctly to enable submit.
           </small>
